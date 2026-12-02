@@ -18,3 +18,9 @@ globals:
   window: true
   Event: true
   customElements: true
+  # color-picker-loader.js also touches these browser globals.
+  document: true
+  history: true
+  URLSearchParams: true
+  setTimeout: true
+  CustomEvent: true
