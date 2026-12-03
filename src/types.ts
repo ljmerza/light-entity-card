@@ -1,4 +1,10 @@
-import type { HassEntities, HassConfig, Auth, Connection, HassServices } from 'home-assistant-js-websocket';
+import type {
+  HassEntities,
+  HassConfig,
+  Auth,
+  Connection,
+  HassServices,
+} from 'home-assistant-js-websocket';
 import type { LovelaceCardConfig } from './lovelace';
 
 export type { LovelaceCardConfig };
