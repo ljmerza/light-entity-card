@@ -1,5 +1,5 @@
 import { LitElement, html, nothing, type TemplateResult } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import { version } from '../package.json';
 import { DEFAULT_CONFIG, type LightEntityCardConfig } from './defaults';
@@ -11,15 +11,6 @@ import type { HomeAssistant } from './types';
 type HsValue = [number, number];
 
 console.info(`light-entity-card v${version}`);
-
-window.customCards = window.customCards ?? [];
-window.customCards.push({
-  type: 'light-entity-card',
-  name: 'Light Entity Card',
-  description: 'Control lights and switches',
-  preview: true,
-  documentationURL: 'https://github.com/ljmerza/light-entity-card',
-});
 
 const FEATURE_NAMES: Record<string, number> = {
   brightness: 1,
@@ -159,7 +150,6 @@ const loadColorPicker = (entityId: string): Promise<void> => {
 const targetValue = (event: Event): unknown =>
   (event.target as unknown as { value: unknown }).value;
 
-@customElement('light-entity-card')
 export class LightEntityCard extends LitElement {
   @property({ attribute: false }) hass?: HomeAssistant;
 
@@ -990,6 +980,22 @@ export class LightEntityCard extends LitElement {
       ...payload,
     });
   }
+}
+
+// Guard against the bundle being loaded twice (e.g. a resource added both via HACS and by hand).
+if (!customElements.get('light-entity-card')) {
+  customElements.define('light-entity-card', LightEntityCard);
+}
+
+window.customCards = window.customCards ?? [];
+if (!window.customCards.some((card) => card.type === 'light-entity-card')) {
+  window.customCards.push({
+    type: 'light-entity-card',
+    name: 'Light Entity Card',
+    description: 'Control lights and switches',
+    preview: true,
+    documentationURL: 'https://github.com/ljmerza/light-entity-card',
+  });
 }
 
 declare global {
