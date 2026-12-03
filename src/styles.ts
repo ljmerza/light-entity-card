@@ -11,7 +11,7 @@ export const styles = css`
   }
 
   .light-entity-card.group {
-    padding-bottom: 5;
+    padding-bottom: 5px;
     padding-top: 0;
   }
 
@@ -32,7 +32,10 @@ export const styles = css`
   .light-entity-card__header {
     display: flex;
     justify-content: space-between;
-    @apply --paper-font-headline;
+    /* Was Polymer's --paper-font-headline (24px / 400 / -0.012em), which Lit never applied. */
+    font-size: var(--ha-font-size-2xl, 24px);
+    font-weight: var(--ha-font-weight-normal, 400);
+    letter-spacing: -0.012em;
     line-height: 40px;
     color: var(--primary-text-color);
   }
