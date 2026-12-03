@@ -111,6 +111,10 @@ const loadColorPicker = (entityId: string): Promise<void> => {
   const haRoot = ha.shadowRoot;
 
   colorPickerLoader = (async () => {
+    // HA 2026.12+ mirrors the open more-info dialog into the URL (?more-info-entity-id=...) and the
+    // close event below keeps it, so a refresh would reopen the dialog. Put the URL back afterwards.
+    const urlBefore = `${location.pathname}${location.search}${location.hash}`;
+
     // Hide the dialog to prevent visible flash
     const hideStyle = document.createElement('style');
     hideStyle.textContent = 'ha-more-info-dialog { display: none !important; }';
@@ -140,6 +144,10 @@ const loadColorPicker = (entityId: string): Promise<void> => {
       });
       ha.dispatchEvent(closeEv);
       hideStyle.remove();
+      const params = new URLSearchParams(location.search);
+      if (params.has('more-info-entity-id') && !urlBefore.includes('more-info-entity-id=')) {
+        history.replaceState(history.state, '', urlBefore);
+      }
     }
   })();
 
