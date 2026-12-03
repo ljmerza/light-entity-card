@@ -1,6 +1,5 @@
 {
-  "trailingComma": "es5",
   "singleQuote": true,
-  "printWidth": 120,
-  "arrowParens": "avoid"
+  "printWidth": 100,
+  "trailingComma": "all"
 }

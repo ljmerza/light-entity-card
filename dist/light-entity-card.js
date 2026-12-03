@@ -1,5 +1,4 @@
-/*! For license information please see light-entity-card.js.LICENSE.txt */
-(()=>{"use strict";const t=window,e=t.ShadowRoot&&(void 0===t.ShadyCSS||t.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,i=Symbol(),n=new WeakMap;class r{constructor(t,e,n){if(this._$cssResult$=!0,n!==i)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o;const i=this.t;if(e&&void 0===t){const e=void 0!==i&&1===i.length;e&&(t=n.get(i)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&n.set(i,t))}return t}toString(){return this.cssText}}const o=(t,...e)=>{const n=1===t.length?t[0]:e.reduce((e,i,n)=>e+(t=>{if(!0===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+t[n+1],t[0]);return new r(n,t,i)},s=(i,n)=>{e?i.adoptedStyleSheets=n.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet):n.forEach(e=>{const n=document.createElement("style"),r=t.litNonce;void 0!==r&&n.setAttribute("nonce",r),n.textContent=e.cssText,i.appendChild(n)})},a=e?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const i of t.cssRules)e+=i.cssText;return(t=>new r("string"==typeof t?t:t+"",void 0,i))(e)})(t):t;var c;const h=window,l=h.trustedTypes,d=l?l.emptyScript:"",u=h.reactiveElementPolyfillSupport,f={toAttribute(t,e){switch(e){case Boolean:t=t?d:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t)}return t},fromAttribute(t,e){let i=t;switch(e){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t)}catch(t){i=null}}return i}},p=(t,e)=>e!==t&&(e==e||t==t),g={attribute:!0,type:String,converter:f,reflect:!1,hasChanged:p},_="finalized";class v extends HTMLElement{constructor(){super(),this._$Ei=new Map,this.isUpdatePending=!1,this.hasUpdated=!1,this._$El=null,this._$Eu()}static addInitializer(t){var e;this.finalize(),(null!==(e=this.h)&&void 0!==e?e:this.h=[]).push(t)}static get observedAttributes(){this.finalize();const t=[];return this.elementProperties.forEach((e,i)=>{const n=this._$Ep(i,e);void 0!==n&&(this._$Ev.set(n,i),t.push(n))}),t}static createProperty(t,e=g){if(e.state&&(e.attribute=!1),this.finalize(),this.elementProperties.set(t,e),!e.noAccessor&&!this.prototype.hasOwnProperty(t)){const i="symbol"==typeof t?Symbol():"__"+t,n=this.getPropertyDescriptor(t,i,e);void 0!==n&&Object.defineProperty(this.prototype,t,n)}}static getPropertyDescriptor(t,e,i){return{get(){return this[e]},set(n){const r=this[t];this[e]=n,this.requestUpdate(t,r,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)||g}static finalize(){if(this.hasOwnProperty(_))return!1;this[_]=!0;const t=Object.getPrototypeOf(this);if(t.finalize(),void 0!==t.h&&(this.h=[...t.h]),this.elementProperties=new Map(t.elementProperties),this._$Ev=new Map,this.hasOwnProperty("properties")){const t=this.properties,e=[...Object.getOwnPropertyNames(t),...Object.getOwnPropertySymbols(t)];for(const i of e)this.createProperty(i,t[i])}return this.elementStyles=this.finalizeStyles(this.styles),!0}static finalizeStyles(t){const e=[];if(Array.isArray(t)){const i=new Set(t.flat(1/0).reverse());for(const t of i)e.unshift(a(t))}else void 0!==t&&e.push(a(t));return e}static _$Ep(t,e){const i=e.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}_$Eu(){var t;this._$E_=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$Eg(),this.requestUpdate(),null===(t=this.constructor.h)||void 0===t||t.forEach(t=>t(this))}addController(t){var e,i;(null!==(e=this._$ES)&&void 0!==e?e:this._$ES=[]).push(t),void 0!==this.renderRoot&&this.isConnected&&(null===(i=t.hostConnected)||void 0===i||i.call(t))}removeController(t){var e;null===(e=this._$ES)||void 0===e||e.splice(this._$ES.indexOf(t)>>>0,1)}_$Eg(){this.constructor.elementProperties.forEach((t,e)=>{this.hasOwnProperty(e)&&(this._$Ei.set(e,this[e]),delete this[e])})}createRenderRoot(){var t;const e=null!==(t=this.shadowRoot)&&void 0!==t?t:this.attachShadow(this.constructor.shadowRootOptions);return s(e,this.constructor.elementStyles),e}connectedCallback(){var t;void 0===this.renderRoot&&(this.renderRoot=this.createRenderRoot()),this.enableUpdating(!0),null===(t=this._$ES)||void 0===t||t.forEach(t=>{var e;return null===(e=t.hostConnected)||void 0===e?void 0:e.call(t)})}enableUpdating(t){}disconnectedCallback(){var t;null===(t=this._$ES)||void 0===t||t.forEach(t=>{var e;return null===(e=t.hostDisconnected)||void 0===e?void 0:e.call(t)})}attributeChangedCallback(t,e,i){this._$AK(t,i)}_$EO(t,e,i=g){var n;const r=this.constructor._$Ep(t,i);if(void 0!==r&&!0===i.reflect){const o=(void 0!==(null===(n=i.converter)||void 0===n?void 0:n.toAttribute)?i.converter:f).toAttribute(e,i.type);this._$El=t,null==o?this.removeAttribute(r):this.setAttribute(r,o),this._$El=null}}_$AK(t,e){var i;const n=this.constructor,r=n._$Ev.get(t);if(void 0!==r&&this._$El!==r){const t=n.getPropertyOptions(r),o="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==(null===(i=t.converter)||void 0===i?void 0:i.fromAttribute)?t.converter:f;this._$El=r,this[r]=o.fromAttribute(e,t.type),this._$El=null}}requestUpdate(t,e,i){let n=!0;void 0!==t&&(((i=i||this.constructor.getPropertyOptions(t)).hasChanged||p)(this[t],e)?(this._$AL.has(t)||this._$AL.set(t,e),!0===i.reflect&&this._$El!==t&&(void 0===this._$EC&&(this._$EC=new Map),this._$EC.set(t,i))):n=!1),!this.isUpdatePending&&n&&(this._$E_=this._$Ej())}async _$Ej(){this.isUpdatePending=!0;try{await this._$E_}catch(t){Promise.reject(t)}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){var t;if(!this.isUpdatePending)return;this.hasUpdated,this._$Ei&&(this._$Ei.forEach((t,e)=>this[e]=t),this._$Ei=void 0);let e=!1;const i=this._$AL;try{e=this.shouldUpdate(i),e?(this.willUpdate(i),null===(t=this._$ES)||void 0===t||t.forEach(t=>{var e;return null===(e=t.hostUpdate)||void 0===e?void 0:e.call(t)}),this.update(i)):this._$Ek()}catch(t){throw e=!1,this._$Ek(),t}e&&this._$AE(i)}willUpdate(t){}_$AE(t){var e;null===(e=this._$ES)||void 0===e||e.forEach(t=>{var e;return null===(e=t.hostUpdated)||void 0===e?void 0:e.call(t)}),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$Ek(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$E_}shouldUpdate(t){return!0}update(t){void 0!==this._$EC&&(this._$EC.forEach((t,e)=>this._$EO(e,this[e],t)),this._$EC=void 0),this._$Ek()}updated(t){}firstUpdated(t){}}function y(t,e,i){return e=b(e),function(t,e){if(e&&("object"==O(e)||"function"==typeof e))return e;if(void 0!==e)throw new TypeError("Derived constructors may only return object or undefined");return function(t){if(void 0===t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return t}(t)}(t,m()?Reflect.construct(e,i||[],b(t).constructor):e.apply(t,i))}function m(){try{var t=!Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],function(){}))}catch(t){}return(m=function(){return!!t})()}function b(t){return b=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(t){return t.__proto__||Object.getPrototypeOf(t)},b(t)}function $(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),Object.defineProperty(t,"prototype",{writable:!1}),e&&w(t,e)}function w(t,e){return w=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t},w(t,e)}function k(t,e){var i="undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(!i){if(Array.isArray(t)||(i=S(t))||e&&t&&"number"==typeof t.length){i&&(t=i);var n=0,r=function(){};return{s:r,n:function(){return n>=t.length?{done:!0}:{done:!1,value:t[n++]}},e:function(t){throw t},f:r}}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}var o,s=!0,a=!1;return{s:function(){i=i.call(t)},n:function(){var t=i.next();return s=t.done,t},e:function(t){a=!0,o=t},f:function(){try{s||null==i.return||i.return()}finally{if(a)throw o}}}}function S(t,e){if(t){if("string"==typeof t)return x(t,e);var i={}.toString.call(t).slice(8,-1);return"Object"===i&&t.constructor&&(i=t.constructor.name),"Map"===i||"Set"===i?Array.from(t):"Arguments"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?x(t,e):void 0}}function x(t,e){(null==e||e>t.length)&&(e=t.length);for(var i=0,n=Array(e);i<e;i++)n[i]=t[i];return n}function C(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function A(t,e){for(var i=0;i<e.length;i++){var n=e[i];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(t,P(n.key),n)}}function E(t,e,i){return e&&A(t.prototype,e),i&&A(t,i),Object.defineProperty(t,"prototype",{writable:!1}),t}function P(t){var e=function(t){if("object"!=O(t)||!t)return t;var e=t[Symbol.toPrimitive];if(void 0!==e){var i=e.call(t,"string");if("object"!=O(i))return i;throw new TypeError("@@toPrimitive must return a primitive value.")}return String(t)}(t);return"symbol"==O(e)?e:e+""}function O(t){return O="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},O(t)}var T;v[_]=!0,v.elementProperties=new Map,v.elementStyles=[],v.shadowRootOptions={mode:"open"},null==u||u({ReactiveElement:v}),(null!==(c=h.reactiveElementVersions)&&void 0!==c?c:h.reactiveElementVersions=[]).push("1.6.3");var j=window,U=j.trustedTypes,I=U?U.createPolicy("lit-html",{createHTML:function(t){return t}}):void 0,N="$lit$",R="lit$".concat((Math.random()+"").slice(9),"$"),H="?"+R,V="<".concat(H,">"),M=document,W=function(){return M.createComment("")},L=function(t){return null===t||"object"!=O(t)&&"function"!=typeof t},B=Array.isArray,D="[ \t\n\f\r]",F=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,z=/-->/g,q=/>/g,K=RegExp(">|".concat(D,"(?:([^\\s\"'>=/]+)(").concat(D,"*=").concat(D,"*(?:[^ \t\n\f\r\"'`<>=]|(\"|')|))|$)"),"g"),J=/'/g,Z=/"/g,G=/^(?:script|style|textarea|title)$/i,Q=function(t){return function(e){for(var i=arguments.length,n=new Array(i>1?i-1:0),r=1;r<i;r++)n[r-1]=arguments[r];return{_$litType$:t,strings:e,values:n}}},X=Q(1),Y=(Q(2),Symbol.for("lit-noChange")),tt=Symbol.for("lit-nothing"),et=new WeakMap,it=M.createTreeWalker(M,129,null,!1);function nt(t,e){if(!Array.isArray(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==I?I.createHTML(e):e}var rt=function(t,e){for(var i,n=t.length-1,r=[],o=2===e?"<svg>":"",s=F,a=0;a<n;a++){for(var c=t[a],h=void 0,l=void 0,d=-1,u=0;u<c.length&&(s.lastIndex=u,null!==(l=s.exec(c)));)u=s.lastIndex,s===F?"!--"===l[1]?s=z:void 0!==l[1]?s=q:void 0!==l[2]?(G.test(l[2])&&(i=RegExp("</"+l[2],"g")),s=K):void 0!==l[3]&&(s=K):s===K?">"===l[0]?(s=null!=i?i:F,d=-1):void 0===l[1]?d=-2:(d=s.lastIndex-l[2].length,h=l[1],s=void 0===l[3]?K:'"'===l[3]?Z:J):s===Z||s===J?s=K:s===z||s===q?s=F:(s=K,i=void 0);var f=s===K&&t[a+1].startsWith("/>")?" ":"";o+=s===F?c+V:d>=0?(r.push(h),c.slice(0,d)+N+c.slice(d)+R+f):c+R+(-2===d?(r.push(void 0),a):f)}return[nt(t,o+(t[n]||"<?>")+(2===e?"</svg>":"")),r]},ot=function(){return E(function t(e,i){var n,r=e.strings,o=e._$litType$;C(this,t),this.parts=[];var s=0,a=0,c=r.length-1,h=this.parts,l=function(t,e){return function(t){if(Array.isArray(t))return t}(t)||function(t,e){var i=null==t?null:"undefined"!=typeof Symbol&&t[Symbol.iterator]||t["@@iterator"];if(null!=i){var n,r,o,s,a=[],c=!0,h=!1;try{if(o=(i=i.call(t)).next,0===e){if(Object(i)!==i)return;c=!1}else for(;!(c=(n=o.call(i)).done)&&(a.push(n.value),a.length!==e);c=!0);}catch(t){h=!0,r=t}finally{try{if(!c&&null!=i.return&&(s=i.return(),Object(s)!==s))return}finally{if(h)throw r}}return a}}(t,e)||S(t,e)||function(){throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}(rt(r,o),2),d=l[0],u=l[1];if(this.el=t.createElement(d,i),it.currentNode=this.el.content,2===o){var f=this.el.content,p=f.firstChild;p.remove(),f.append.apply(f,function(t){return function(t){if(Array.isArray(t))return x(t)}(t)||function(t){if("undefined"!=typeof Symbol&&null!=t[Symbol.iterator]||null!=t["@@iterator"])return Array.from(t)}(t)||S(t)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}(p.childNodes))}for(;null!==(n=it.nextNode())&&h.length<c;){if(1===n.nodeType){if(n.hasAttributes()){var g,_=[],v=k(n.getAttributeNames());try{for(v.s();!(g=v.n()).done;){var y=g.value;if(y.endsWith(N)||y.startsWith(R)){var m=u[a++];if(_.push(y),void 0!==m){var b=n.getAttribute(m.toLowerCase()+N).split(R),$=/([.?@])?(.*)/.exec(m);h.push({type:1,index:s,name:$[2],strings:b,ctor:"."===$[1]?ut:"?"===$[1]?pt:"@"===$[1]?gt:dt})}else h.push({type:6,index:s})}}}catch(t){v.e(t)}finally{v.f()}for(var w=0,A=_;w<A.length;w++){var E=A[w];n.removeAttribute(E)}}if(G.test(n.tagName)){var P=n.textContent.split(R),O=P.length-1;if(O>0){n.textContent=U?U.emptyScript:"";for(var T=0;T<O;T++)n.append(P[T],W()),it.nextNode(),h.push({type:2,index:++s});n.append(P[O],W())}}}else if(8===n.nodeType)if(n.data===H)h.push({type:2,index:s});else for(var j=-1;-1!==(j=n.data.indexOf(R,j+1));)h.push({type:7,index:s}),j+=R.length-1;s++}},null,[{key:"createElement",value:function(t,e){var i=M.createElement("template");return i.innerHTML=t,i}}])}();function st(t,e){var i,n,r,o,s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:t,a=arguments.length>3?arguments[3]:void 0;if(e===Y)return e;var c=void 0!==a?null===(i=s._$Co)||void 0===i?void 0:i[a]:s._$Cl,h=L(e)?void 0:e._$litDirective$;return(null==c?void 0:c.constructor)!==h&&(null===(n=null==c?void 0:c._$AO)||void 0===n||n.call(c,!1),void 0===h?c=void 0:(c=new h(t))._$AT(t,s,a),void 0!==a?(null!==(r=(o=s)._$Co)&&void 0!==r?r:o._$Co=[])[a]=c:s._$Cl=c),void 0!==c&&(e=st(t,c._$AS(t,e.values),c,a)),e}var at,ct,ht=function(){return E(function t(e,i){C(this,t),this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=i},[{key:"parentNode",get:function(){return this._$AM.parentNode}},{key:"_$AU",get:function(){return this._$AM._$AU}},{key:"u",value:function(t){var e,i=this._$AD,n=i.el.content,r=i.parts,o=(null!==(e=null==t?void 0:t.creationScope)&&void 0!==e?e:M).importNode(n,!0);it.currentNode=o;for(var s=it.nextNode(),a=0,c=0,h=r[0];void 0!==h;){if(a===h.index){var l=void 0;2===h.type?l=new lt(s,s.nextSibling,this,t):1===h.type?l=new h.ctor(s,h.name,h.strings,this,t):6===h.type&&(l=new _t(s,this,t)),this._$AV.push(l),h=r[++c]}a!==(null==h?void 0:h.index)&&(s=it.nextNode(),a++)}return it.currentNode=M,o}},{key:"v",value:function(t){var e,i=0,n=k(this._$AV);try{for(n.s();!(e=n.n()).done;){var r=e.value;void 0!==r&&(void 0!==r.strings?(r._$AI(t,r,i),i+=r.strings.length-2):r._$AI(t[i])),i++}}catch(t){n.e(t)}finally{n.f()}}}])}(),lt=function(){function t(e,i,n,r){var o;C(this,t),this.type=2,this._$AH=tt,this._$AN=void 0,this._$AA=e,this._$AB=i,this._$AM=n,this.options=r,this._$Cp=null===(o=null==r?void 0:r.isConnected)||void 0===o||o}return E(t,[{key:"_$AU",get:function(){var t,e;return null!==(e=null===(t=this._$AM)||void 0===t?void 0:t._$AU)&&void 0!==e?e:this._$Cp}},{key:"parentNode",get:function(){var t=this._$AA.parentNode,e=this._$AM;return void 0!==e&&11===(null==t?void 0:t.nodeType)&&(t=e.parentNode),t}},{key:"startNode",get:function(){return this._$AA}},{key:"endNode",get:function(){return this._$AB}},{key:"_$AI",value:function(t){t=st(this,t,arguments.length>1&&void 0!==arguments[1]?arguments[1]:this),L(t)?t===tt||null==t||""===t?(this._$AH!==tt&&this._$AR(),this._$AH=tt):t!==this._$AH&&t!==Y&&this._(t):void 0!==t._$litType$?this.g(t):void 0!==t.nodeType?this.$(t):function(t){return B(t)||"function"==typeof(null==t?void 0:t[Symbol.iterator])}(t)?this.T(t):this._(t)}},{key:"k",value:function(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}},{key:"$",value:function(t){this._$AH!==t&&(this._$AR(),this._$AH=this.k(t))}},{key:"_",value:function(t){this._$AH!==tt&&L(this._$AH)?this._$AA.nextSibling.data=t:this.$(M.createTextNode(t)),this._$AH=t}},{key:"g",value:function(t){var e,i=t.values,n=t._$litType$,r="number"==typeof n?this._$AC(t):(void 0===n.el&&(n.el=ot.createElement(nt(n.h,n.h[0]),this.options)),n);if((null===(e=this._$AH)||void 0===e?void 0:e._$AD)===r)this._$AH.v(i);else{var o=new ht(r,this),s=o.u(this.options);o.v(i),this.$(s),this._$AH=o}}},{key:"_$AC",value:function(t){var e=et.get(t.strings);return void 0===e&&et.set(t.strings,e=new ot(t)),e}},{key:"T",value:function(e){B(this._$AH)||(this._$AH=[],this._$AR());var i,n,r=this._$AH,o=0,s=k(e);try{for(s.s();!(n=s.n()).done;){var a=n.value;o===r.length?r.push(i=new t(this.k(W()),this.k(W()),this,this.options)):i=r[o],i._$AI(a),o++}}catch(t){s.e(t)}finally{s.f()}o<r.length&&(this._$AR(i&&i._$AB.nextSibling,o),r.length=o)}},{key:"_$AR",value:function(){var t,e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:this._$AA.nextSibling,i=arguments.length>1?arguments[1]:void 0;for(null===(t=this._$AP)||void 0===t||t.call(this,!1,!0,i);e&&e!==this._$AB;){var n=e.nextSibling;e.remove(),e=n}}},{key:"setConnected",value:function(t){var e;void 0===this._$AM&&(this._$Cp=t,null===(e=this._$AP)||void 0===e||e.call(this,t))}}])}(),dt=function(){return E(function t(e,i,n,r,o){C(this,t),this.type=1,this._$AH=tt,this._$AN=void 0,this.element=e,this.name=i,this._$AM=r,this.options=o,n.length>2||""!==n[0]||""!==n[1]?(this._$AH=Array(n.length-1).fill(new String),this.strings=n):this._$AH=tt},[{key:"tagName",get:function(){return this.element.tagName}},{key:"_$AU",get:function(){return this._$AM._$AU}},{key:"_$AI",value:function(t){var e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:this,i=arguments.length>2?arguments[2]:void 0,n=arguments.length>3?arguments[3]:void 0,r=this.strings,o=!1;if(void 0===r)t=st(this,t,e,0),(o=!L(t)||t!==this._$AH&&t!==Y)&&(this._$AH=t);else{var s,a,c=t;for(t=r[0],s=0;s<r.length-1;s++)(a=st(this,c[i+s],e,s))===Y&&(a=this._$AH[s]),o||(o=!L(a)||a!==this._$AH[s]),a===tt?t=tt:t!==tt&&(t+=(null!=a?a:"")+r[s+1]),this._$AH[s]=a}o&&!n&&this.j(t)}},{key:"j",value:function(t){t===tt?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,null!=t?t:"")}}])}(),ut=function(t){function e(){var t;return C(this,e),(t=y(this,e,arguments)).type=3,t}return $(e,t),E(e,[{key:"j",value:function(t){this.element[this.name]=t===tt?void 0:t}}])}(dt),ft=U?U.emptyScript:"",pt=function(t){function e(){var t;return C(this,e),(t=y(this,e,arguments)).type=4,t}return $(e,t),E(e,[{key:"j",value:function(t){t&&t!==tt?this.element.setAttribute(this.name,ft):this.element.removeAttribute(this.name)}}])}(dt),gt=function(t){function e(t,i,n,r,o){var s;return C(this,e),(s=y(this,e,[t,i,n,r,o])).type=5,s}return $(e,t),E(e,[{key:"_$AI",value:function(t){var e;if((t=null!==(e=st(this,t,arguments.length>1&&void 0!==arguments[1]?arguments[1]:this,0))&&void 0!==e?e:tt)!==Y){var i=this._$AH,n=t===tt&&i!==tt||t.capture!==i.capture||t.once!==i.once||t.passive!==i.passive,r=t!==tt&&(i===tt||n);n&&this.element.removeEventListener(this.name,this,i),r&&this.element.addEventListener(this.name,this,t),this._$AH=t}}},{key:"handleEvent",value:function(t){var e,i;"function"==typeof this._$AH?this._$AH.call(null!==(i=null===(e=this.options)||void 0===e?void 0:e.host)&&void 0!==i?i:this.element,t):this._$AH.handleEvent(t)}}])}(dt),_t=function(){return E(function t(e,i,n){C(this,t),this.element=e,this.type=6,this._$AN=void 0,this._$AM=i,this.options=n},[{key:"_$AU",get:function(){return this._$AM._$AU}},{key:"_$AI",value:function(t){st(this,t)}}])}(),vt=j.litHtmlPolyfillSupport;function yt(t){return yt="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},yt(t)}function mt(t,e){for(var i=0;i<e.length;i++){var n=e[i];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(t,bt(n.key),n)}}function bt(t){var e=function(t){if("object"!=yt(t)||!t)return t;var e=t[Symbol.toPrimitive];if(void 0!==e){var i=e.call(t,"string");if("object"!=yt(i))return i;throw new TypeError("@@toPrimitive must return a primitive value.")}return String(t)}(t);return"symbol"==yt(e)?e:e+""}function $t(t){if(void 0===t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return t}function wt(){try{var t=!Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],function(){}))}catch(t){}return(wt=function(){return!!t})()}function kt(t,e,i,n){var r=St(xt(1&n?t.prototype:t),e,i);return 2&n&&"function"==typeof r?function(t){return r.apply(i,t)}:r}function St(){return St="undefined"!=typeof Reflect&&Reflect.get?Reflect.get.bind():function(t,e,i){var n=function(t,e){for(;!{}.hasOwnProperty.call(t,e)&&null!==(t=xt(t)););return t}(t,e);if(n){var r=Object.getOwnPropertyDescriptor(n,e);return r.get?r.get.call(arguments.length<3?t:i):r.value}},St.apply(null,arguments)}function xt(t){return xt=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(t){return t.__proto__||Object.getPrototypeOf(t)},xt(t)}function Ct(t,e){return Ct=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t},Ct(t,e)}null==vt||vt(ot,lt),(null!==(T=j.litHtmlVersions)&&void 0!==T?T:j.litHtmlVersions=[]).push("2.8.0");var At=function(t){function e(){var t;return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),(t=function(t,e,i){return e=xt(e),function(t,e){if(e&&("object"==yt(e)||"function"==typeof e))return e;if(void 0!==e)throw new TypeError("Derived constructors may only return object or undefined");return $t(t)}(t,wt()?Reflect.construct(e,i||[],xt(t).constructor):e.apply(t,i))}(this,e,arguments)).renderOptions={host:$t(t)},t._$Do=void 0,t}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),Object.defineProperty(t,"prototype",{writable:!1}),e&&Ct(t,e)}(e,t),function(t,e){return e&&mt(t.prototype,e),Object.defineProperty(t,"prototype",{writable:!1}),t}(e,[{key:"createRenderRoot",value:function(){var t,i,n=kt(e,"createRenderRoot",this,3)([]);return null!==(t=(i=this.renderOptions).renderBefore)&&void 0!==t||(i.renderBefore=n.firstChild),n}},{key:"update",value:function(t){var i=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),kt(e,"update",this,3)([t]),this._$Do=function(t,e,i){var n,r,o=null!==(n=null==i?void 0:i.renderBefore)&&void 0!==n?n:e,s=o._$litPart$;if(void 0===s){var a=null!==(r=null==i?void 0:i.renderBefore)&&void 0!==r?r:null;o._$litPart$=s=new lt(e.insertBefore(W(),a),a,void 0,null!=i?i:{})}return s._$AI(t),s}(i,this.renderRoot,this.renderOptions)}},{key:"connectedCallback",value:function(){var t;kt(e,"connectedCallback",this,3)([]),null===(t=this._$Do)||void 0===t||t.setConnected(!0)}},{key:"disconnectedCallback",value:function(){var t;kt(e,"disconnectedCallback",this,3)([]),null===(t=this._$Do)||void 0===t||t.setConnected(!1)}},{key:"render",value:function(){return Y}}])}(v);At.finalized=!0,At._$litElement$=!0,null===(at=globalThis.litElementHydrateSupport)||void 0===at||at.call(globalThis,{LitElement:At});var Et=globalThis.litElementPolyfillSupport;null==Et||Et({LitElement:At}),(null!==(ct=globalThis.litElementVersions)&&void 0!==ct?ct:globalThis.litElementVersions=[]).push("3.3.3");const Pt=globalThis,Ot=Pt.ShadowRoot&&(void 0===Pt.ShadyCSS||Pt.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype;function Tt(t){return class extends t{createRenderRoot(){const t=this.constructor,{registry:e,elementDefinitions:i,shadowRootOptions:n}=t;i&&!e&&(t.registry=new CustomElementRegistry,Object.entries(i).forEach(([e,i])=>t.registry.define(e,i)));const r=this.renderOptions.creationScope=this.attachShadow({...n,customElements:t.registry});return((t,e)=>{if(Ot)t.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const i of e){const e=document.createElement("style"),n=Pt.litNonce;void 0!==n&&e.setAttribute("nonce",n),e.textContent=i.cssText,t.appendChild(e)}})(r,this.constructor.elementStyles),r}}}Symbol(),new WeakMap;const jt=o`
+function t(t,e,i,s){var r,n=arguments.length,o=n<3?e:null===s?s=Object.getOwnPropertyDescriptor(e,i):s;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(t,e,i,s);else for(var a=t.length-1;a>=0;a--)(r=t[a])&&(o=(n<3?r(o):n>3?r(e,i,o):r(e,i))||o);return n>3&&o&&Object.defineProperty(e,i,o),o}"function"==typeof SuppressedError&&SuppressedError;const e=globalThis,i=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s=Symbol(),r=new WeakMap;let n=class{constructor(t,e,i){if(this._$cssResult$=!0,i!==s)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o;const e=this.t;if(i&&void 0===t){const i=void 0!==e&&1===e.length;i&&(t=r.get(e)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),i&&r.set(e,t))}return t}toString(){return this.cssText}};const o=i?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const i of t.cssRules)e+=i.cssText;return(t=>new n("string"==typeof t?t:t+"",void 0,s))(e)})(t):t,{is:a,defineProperty:c,getOwnPropertyDescriptor:h,getOwnPropertyNames:l,getOwnPropertySymbols:d,getPrototypeOf:p}=Object,u=globalThis,_=u.trustedTypes,f=_?_.emptyScript:"",g=u.reactiveElementPolyfillSupport,m=(t,e)=>t,y={toAttribute(t,e){switch(e){case Boolean:t=t?f:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t)}return t},fromAttribute(t,e){let i=t;switch(e){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t)}catch(t){i=null}}return i}},$=(t,e)=>!a(t,e),v={attribute:!0,type:String,converter:y,reflect:!1,useDefault:!1,hasChanged:$};Symbol.metadata??=Symbol("metadata"),u.litPropertyMetadata??=new WeakMap;let w=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=v){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){const i=Symbol(),s=this.getPropertyDescriptor(t,i,e);void 0!==s&&c(this.prototype,t,s)}}static getPropertyDescriptor(t,e,i){const{get:s,set:r}=h(this.prototype,t)??{get(){return this[e]},set(t){this[e]=t}};return{get:s,set(e){const n=s?.call(this);r?.call(this,e),this.requestUpdate(t,n,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??v}static _$Ei(){if(this.hasOwnProperty(m("elementProperties")))return;const t=p(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(m("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(m("properties"))){const t=this.properties,e=[...l(t),...d(t)];for(const i of e)this.createProperty(i,t[i])}const t=this[Symbol.metadata];if(null!==t){const e=litPropertyMetadata.get(t);if(void 0!==e)for(const[t,i]of e)this.elementProperties.set(t,i)}this._$Eh=new Map;for(const[t,e]of this.elementProperties){const i=this._$Eu(t,e);void 0!==i&&this._$Eh.set(i,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){const e=[];if(Array.isArray(t)){const i=new Set(t.flat(1/0).reverse());for(const t of i)e.unshift(o(t))}else void 0!==t&&e.push(o(t));return e}static _$Eu(t,e){const i=e.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){const t=new Map,e=this.constructor.elementProperties;for(const i of e.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t)}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((t,s)=>{if(i)t.adoptedStyleSheets=s.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const i of s){const s=document.createElement("style"),r=e.litNonce;void 0!==r&&s.setAttribute("nonce",r),s.textContent=i.cssText,t.appendChild(s)}})(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,i){this._$AK(t,i)}_$ET(t,e){const i=this.constructor.elementProperties.get(t),s=this.constructor._$Eu(t,i);if(void 0!==s&&!0===i.reflect){const r=(void 0!==i.converter?.toAttribute?i.converter:y).toAttribute(e,i.type);this._$Em=t,null==r?this.removeAttribute(s):this.setAttribute(s,r),this._$Em=null}}_$AK(t,e){const i=this.constructor,s=i._$Eh.get(t);if(void 0!==s&&this._$Em!==s){const t=i.getPropertyOptions(s),r="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:y;this._$Em=s;const n=r.fromAttribute(e,t.type);this[s]=n??this._$Ej?.get(s)??n,this._$Em=null}}requestUpdate(t,e,i,s=!1,r){if(void 0!==t){const n=this.constructor;if(!1===s&&(r=this[t]),i??=n.getPropertyOptions(t),!((i.hasChanged??$)(r,e)||i.useDefault&&i.reflect&&r===this._$Ej?.get(t)&&!this.hasAttribute(n._$Eu(t,i))))return;this.C(t,e,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(t,e,{useDefault:i,reflect:s,wrapped:r},n){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,n??e??this[t]),!0!==r||void 0!==n)||(this._$AL.has(t)||(this.hasUpdated||i||(e=void 0),this._$AL.set(t,e)),!0===s&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,e]of this._$Ep)this[t]=e;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,i]of t){const{wrapped:t}=i,s=this[e];!0!==t||this._$AL.has(e)||void 0===s||this.C(e,void 0,i,s)}}let t=!1;const e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(e)):this._$EM()}catch(e){throw t=!1,this._$EM(),e}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(t){}firstUpdated(t){}};w.elementStyles=[],w.shadowRootOptions={mode:"open"},w[m("elementProperties")]=new Map,w[m("finalized")]=new Map,g?.({ReactiveElement:w}),(u.reactiveElementVersions??=[]).push("2.1.2");const b=globalThis,S=t=>t,A=b.trustedTypes,E=A?A.createPolicy("lit-html",{createHTML:t=>t}):void 0,x="$lit$",C=`lit$${Math.random().toFixed(9).slice(2)}$`,P="?"+C,k=`<${P}>`,O=document,T=()=>O.createComment(""),U=t=>null===t||"object"!=typeof t&&"function"!=typeof t,N=Array.isArray,M="[ \t\n\f\r]",H=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,I=/-->/g,W=/>/g,j=RegExp(`>|${M}(?:([^\\s"'>=/]+)(${M}*=${M}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),R=/'/g,V=/"/g,L=/^(?:script|style|textarea|title)$/i,B=(t=>(e,...i)=>({_$litType$:t,strings:e,values:i}))(1),z=Symbol.for("lit-noChange"),F=Symbol.for("lit-nothing"),D=new WeakMap,q=O.createTreeWalker(O,129);function K(t,e){if(!N(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==E?E.createHTML(e):e}const J=(t,e)=>{const i=t.length-1,s=[];let r,n=2===e?"<svg>":3===e?"<math>":"",o=H;for(let e=0;e<i;e++){const i=t[e];let a,c,h=-1,l=0;for(;l<i.length&&(o.lastIndex=l,c=o.exec(i),null!==c);)l=o.lastIndex,o===H?"!--"===c[1]?o=I:void 0!==c[1]?o=W:void 0!==c[2]?(L.test(c[2])&&(r=RegExp("</"+c[2],"g")),o=j):void 0!==c[3]&&(o=j):o===j?">"===c[0]?(o=r??H,h=-1):void 0===c[1]?h=-2:(h=o.lastIndex-c[2].length,a=c[1],o=void 0===c[3]?j:'"'===c[3]?V:R):o===V||o===R?o=j:o===I||o===W?o=H:(o=j,r=void 0);const d=o===j&&t[e+1].startsWith("/>")?" ":"";n+=o===H?i+k:h>=0?(s.push(a),i.slice(0,h)+x+i.slice(h)+C+d):i+C+(-2===h?e:d)}return[K(t,n+(t[i]||"<?>")+(2===e?"</svg>":3===e?"</math>":"")),s]};class Z{constructor({strings:t,_$litType$:e},i){let s;this.parts=[];let r=0,n=0;const o=t.length-1,a=this.parts,[c,h]=J(t,e);if(this.el=Z.createElement(c,i),q.currentNode=this.el.content,2===e||3===e){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes)}for(;null!==(s=q.nextNode())&&a.length<o;){if(1===s.nodeType){if(s.hasAttributes())for(const t of s.getAttributeNames())if(t.endsWith(x)){const e=h[n++],i=s.getAttribute(t).split(C),o=/([.?@])?(.*)/.exec(e);a.push({type:1,index:r,name:o[2],strings:i,ctor:"."===o[1]?tt:"?"===o[1]?et:"@"===o[1]?it:X}),s.removeAttribute(t)}else t.startsWith(C)&&(a.push({type:6,index:r}),s.removeAttribute(t));if(L.test(s.tagName)){const t=s.textContent.split(C),e=t.length-1;if(e>0){s.textContent=A?A.emptyScript:"";for(let i=0;i<e;i++)s.append(t[i],T()),q.nextNode(),a.push({type:2,index:++r});s.append(t[e],T())}}}else if(8===s.nodeType)if(s.data===P)a.push({type:2,index:r});else{let t=-1;for(;-1!==(t=s.data.indexOf(C,t+1));)a.push({type:7,index:r}),t+=C.length-1}r++}}static createElement(t,e){const i=O.createElement("template");return i.innerHTML=t,i}}function G(t,e,i=t,s){if(e===z)return e;let r=void 0!==s?i._$Co?.[s]:i._$Cl;const n=U(e)?void 0:e._$litDirective$;return r?.constructor!==n&&(r?._$AO?.(!1),void 0===n?r=void 0:(r=new n(t),r._$AT(t,i,s)),void 0!==s?(i._$Co??=[])[s]=r:i._$Cl=r),void 0!==r&&(e=G(t,r._$AS(t,e.values),r,s)),e}class Y{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:e},parts:i}=this._$AD,s=(t?.creationScope??O).importNode(e,!0);q.currentNode=s;let r=q.nextNode(),n=0,o=0,a=i[0];for(;void 0!==a;){if(n===a.index){let e;2===a.type?e=new Q(r,r.nextSibling,this,t):1===a.type?e=new a.ctor(r,a.name,a.strings,this,t):6===a.type&&(e=new st(r,this,t)),this._$AV.push(e),a=i[++o]}n!==a?.index&&(r=q.nextNode(),n++)}return q.currentNode=O,s}p(t){let e=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(t,i,e),e+=i.strings.length-2):i._$AI(t[e])),e++}}class Q{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,i,s){this.type=2,this._$AH=F,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=i,this.options=s,this._$Cv=s?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode;const e=this._$AM;return void 0!==e&&11===t?.nodeType&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=G(this,t,e),U(t)?t===F||null==t||""===t?(this._$AH!==F&&this._$AR(),this._$AH=F):t!==this._$AH&&t!==z&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):(t=>N(t)||"function"==typeof t?.[Symbol.iterator])(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==F&&U(this._$AH)?this._$AA.nextSibling.data=t:this.T(O.createTextNode(t)),this._$AH=t}$(t){const{values:e,_$litType$:i}=t,s="number"==typeof i?this._$AC(t):(void 0===i.el&&(i.el=Z.createElement(K(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===s)this._$AH.p(e);else{const t=new Y(s,this),i=t.u(this.options);t.p(e),this.T(i),this._$AH=t}}_$AC(t){let e=D.get(t.strings);return void 0===e&&D.set(t.strings,e=new Z(t)),e}k(t){N(this._$AH)||(this._$AH=[],this._$AR());const e=this._$AH;let i,s=0;for(const r of t)s===e.length?e.push(i=new Q(this.O(T()),this.O(T()),this,this.options)):i=e[s],i._$AI(r),s++;s<e.length&&(this._$AR(i&&i._$AB.nextSibling,s),e.length=s)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){const e=S(t).nextSibling;S(t).remove(),t=e}}setConnected(t){void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t))}}class X{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,i,s,r){this.type=1,this._$AH=F,this._$AN=void 0,this.element=t,this.name=e,this._$AM=s,this.options=r,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=F}_$AI(t,e=this,i,s){const r=this.strings;let n=!1;if(void 0===r)t=G(this,t,e,0),n=!U(t)||t!==this._$AH&&t!==z,n&&(this._$AH=t);else{const s=t;let o,a;for(t=r[0],o=0;o<r.length-1;o++)a=G(this,s[i+o],e,o),a===z&&(a=this._$AH[o]),n||=!U(a)||a!==this._$AH[o],a===F?t=F:t!==F&&(t+=(a??"")+r[o+1]),this._$AH[o]=a}n&&!s&&this.j(t)}j(t){t===F?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}}class tt extends X{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===F?void 0:t}}class et extends X{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==F)}}class it extends X{constructor(t,e,i,s,r){super(t,e,i,s,r),this.type=5}_$AI(t,e=this){if((t=G(this,t,e,0)??F)===z)return;const i=this._$AH,s=t===F&&i!==F||t.capture!==i.capture||t.once!==i.once||t.passive!==i.passive,r=t!==F&&(i===F||s);s&&this.element.removeEventListener(this.name,this,i),r&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}}class st{constructor(t,e,i){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(t){G(this,t)}}const rt=b.litHtmlPolyfillSupport;rt?.(Z,Q),(b.litHtmlVersions??=[]).push("3.3.3");const nt=globalThis;class ot extends w{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=((t,e,i)=>{const s=i?.renderBefore??e;let r=s._$litPart$;if(void 0===r){const t=i?.renderBefore??null;s._$litPart$=r=new Q(e.insertBefore(T(),t),t,void 0,i??{})}return r._$AI(t),r})(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return z}}ot._$litElement$=!0,ot.finalized=!0,nt.litElementHydrateSupport?.({LitElement:ot});const at=nt.litElementPolyfillSupport;at?.({LitElement:ot}),(nt.litElementVersions??=[]).push("4.2.2");const ct={attribute:!0,type:String,converter:y,reflect:!1,hasChanged:$},ht=(t=ct,e,i)=>{const{kind:s,metadata:r}=i;let n=globalThis.litPropertyMetadata.get(r);if(void 0===n&&globalThis.litPropertyMetadata.set(r,n=new Map),"setter"===s&&((t=Object.create(t)).wrapped=!0),n.set(i.name,t),"accessor"===s){const{name:s}=i;return{set(i){const r=e.get.call(this);e.set.call(this,i),this.requestUpdate(s,r,t,!0,i)},init(e){return void 0!==e&&this.C(s,void 0,t,e),e}}}if("setter"===s){const{name:s}=i;return function(i){const r=this[s];e.call(this,i),this.requestUpdate(s,r,t,!0,i)}}throw Error("Unsupported decorator location: "+s)};function lt(t){return(e,i)=>"object"==typeof i?ht(t,e,i):((t,e,i)=>{const s=e.hasOwnProperty(i);return e.constructor.createProperty(i,t),s?Object.getOwnPropertyDescriptor(e,i):void 0})(t,e,i)}function dt(t){return lt({...t,state:!0,attribute:!1})}const pt={shorten_cards:!1,consolidate_entities:!1,child_card:!1,hide_header:!1,show_header_icon:!1,header:"",persist_features:!1,brightness:!0,color_temp:!0,white_value:!0,warm_white_value:!0,color_picker:!0,effects_list:!0,speed:!0,intensity:!0,force_features:!1,show_slider_percent:!1,full_width_sliders:!1,color_temp_in_kelvin:!1,transition:0,brightness_icon:"weather-sunny",white_icon:"file-word-box",warm_white_icon:"weather-sunset",temperature_icon:"thermometer",speed_icon:"speedometer",intensity_icon:"transit-connection-horizontal"},ut=(t,e,i)=>(""===i&&(i=void 0),"string"==typeof i&&i?i:e?t?.formatEntityName&&(t=>{if(!t||"function"!=typeof t.formatEntityName)return!1;const e=t.config&&t.config.version||"",[i,s]=e.split(".",2);return Number(i)>2026||2026===Number(i)&&Number(s)>=4})(t)?t.formatEntityName(e,i):e.attributes&&e.attributes.friendly_name:void 0),_t=((t,...e)=>{const i=1===t.length?t[0]:e.reduce((e,i,s)=>e+(t=>{if(!0===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+t[s+1],t[0]);return new n(i,t,s)})`
   .light-entity-card {
     padding: 16px;
   }
@@ -10,7 +9,7 @@
   }
 
   .light-entity-card.group {
-    padding-bottom: 5;
+    padding-bottom: 5px;
     padding-top: 0;
   }
 
@@ -31,7 +30,10 @@
   .light-entity-card__header {
     display: flex;
     justify-content: space-between;
-    @apply --paper-font-headline;
+    /* Was Polymer's --paper-font-headline (24px / 400 / -0.012em), which Lit never applied. */
+    font-size: var(--ha-font-size-2xl, 24px);
+    font-weight: var(--ha-font-weight-normal, 400);
+    letter-spacing: -0.012em;
     line-height: 40px;
     color: var(--primary-text-color);
   }
@@ -62,7 +64,7 @@
     max-width: 300px;
     width: 100%;
   }
-  
+
   .light-entity-card-color_temp {
     background-image: var(--ha-slider-background, linear-gradient(to right, #a6d1ff, #ffb74d));
     border-radius: 4px;
@@ -79,6 +81,33 @@
 
   .group .light-entity-card-effectlist {
     padding-bottom: 20px;
+  }
+
+  .light-entity-card-effectlist label {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 4px;
+    color: var(--secondary-text-color);
+    font-size: 12px;
+  }
+
+  .light-entity-card-effectlist select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--primary-text-color);
+    background-color: var(--card-background-color);
+    border: 1px solid var(--divider-color);
+    border-radius: var(--ha-border-radius-sm, 4px);
+    cursor: pointer;
+  }
+
+  .light-entity-card-effectlist select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
   }
 
   .light-entity-card-center {
@@ -98,426 +127,135 @@
     align-items: center;
     margin-right: 8px;
   }
-
-`,Ut={shorten_cards:!1,consolidate_entities:!1,child_card:!1,hide_header:!1,show_header_icon:!1,header:"",persist_features:!1,brightness:!0,color_temp:!0,white_value:!0,warm_white_value:!0,color_picker:!0,effects_list:!0,speed:!0,intensity:!0,force_features:!1,show_slider_percent:!1,full_width_sliders:!1,color_temp_in_kelvin:!1,transition:0,brightness_icon:"weather-sunny",white_icon:"file-word-box",warm_white_icon:"weather-sunset",temperature_icon:"thermometer",speed_icon:"speedometer",intensity_icon:"transit-connection-horizontal"},It=o`
-  .entities {
-    padding-top: 10px;
-    padding-bottom: 10px;
-    display: flex;
-  }
-
-  .entities ha-formfield {
-    display: block;
-    margin-bottom: 10px;
-    margin-left: 10px;
-  }
-
-  .checkbox-options {
-    display: flex;
-  }
-  
-  ha-entity-picker {
-    width: 100%;
-  }
-
-  .checkbox-options ha-formfield,
-  .entities mwc-switch,
-  .entities ha-form-string {
-    padding-right: 2%;
-    width: 48%;
-  }
-
-  .checkbox-options ha-formfield {
-    margin-top: 10px;
-  }
-
-  .overall-config {
-    margin-bottom: 20px;
-  }
-`,Nt=(t,e)=>t.reduce((t,i)=>(i.defineId?t[i.defineId]=i:i.promise.then(t=>{void 0===e.registry.get(i.name)&&e.registry.define(i.name,t)}),t),{}),Rt=t=>({name:t,promise:customElements.whenDefined(t).then(()=>customElements.get(t))}),Ht=(t,e,i={},n={})=>{const r=new Event(e,{bubbles:void 0===n.bubbles||n.bubbles,cancelable:Boolean(n.cancelable),composed:void 0===n.composed||n.composed});return r.detail=i,t.dispatchEvent(r),r};class Vt extends(Tt(At)){static get elementDefinitions(){return Nt([Rt("ha-checkbox"),Rt("ha-formfield"),Rt("ha-form-string"),Rt("ha-entity-picker")],Vt)}static get styles(){return It}static get properties(){return{hass:{},_config:{}}}setConfig(t){this._config={...Ut,...t}}get entityDomains(){return["switch","light","group"]}firstUpdated(){this._firstRendered=!0}render(){if(!this.hass||!this._config)return X``;let{header:t}=this._config;if(!t&&this._config.entity){let e=this._config.entity.split(".")[1]||"";e&&(e=e.charAt(0).toUpperCase()+e.slice(1),t=e)}return X`
-      <div class="card-config">
-
-        <div class=overall-config'>
-          <ha-form-string
-            .schema=${{name:"header",type:"string"}}
-            label="Header"
-            .data="${t}"
-            .configValue="${"header"}"
-            @changed="${this.configChanged}"
-          ></ha-form-string>
-        </div>
-
-        <div class='entities'>
-          <ha-entity-picker
-            .hass=${this.hass}
-            .value=${this._config.entity}
-            .includeDomains=${this.entityDomains}
-            label="Entity"
-            @value-changed=${this.entityChanged}
-            allow-custom-entity
-          ></ha-entity-picker>
-          <ha-form-string
-            .schema=${{name:"brightness_icon",type:"string"}}
-            label="Brightness Icon"
-            .data="${this._config.brightness_icon}"
-            .configValue="${"brightness_icon"}"
-            @changed="${this.configChanged}"
-          ></ha-form-string>
-        </div>
-
-        <div class='entities'>
-         <ha-form-string
-           .schema=${{name:"white_icon",type:"string"}}
-           label="White Icon"
-            .data="${this._config.white_icon}"
-            .configValue="${"white_icon"}"
-            @changed="${this.configChanged}"
-          ></ha-form-string>
-          <ha-form-string
-            .schema=${{name:"warm_white_icon",type:"string"}}
-            label="Warm White Icon"
-            .data="${this._config.warm_white_icon}"
-            .configValue="${"warm_white_icon"}"
-            @changed="${this.configChanged}"
-          ></ha-form-string>
-        </div>
-
-        <div class='entities'>
-          <ha-form-string
-            .schema=${{name:"temperature_icon",type:"string"}}
-            label="Temperature Icon"
-            .data="${this._config.temperature_icon}"
-            .configValue="${"temperature_icon"}"
-            @changed="${this.configChanged}"
-          ></ha-form-string>
-          <ha-form-string
-            .schema=${{name:"transition",type:"string"}}
-            label="Transition (seconds)"
-            .data="${String(this._config.transition||"")}"
-            .configValue="${"transition"}"
-            @changed="${this.configChanged}"
-          ></ha-form-string>
-        </div>
-
-        <div class='overall-config'>
-          <div class='checkbox-options'>
-            <ha-formfield label="Shorten Cards">
-              <ha-checkbox
-                @change="${this.checkboxConfigChanged}"
-                .checked=${this._config.shorten_cards}
-                .value="${"shorten_cards"}"
-              ></ha-checkbox>
-            </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Persist Features">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.persist_features}
-                  .value="${"persist_features"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Show Brightness">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.brightness}
-                  .value="${"brightness"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Show Color Temp">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.color_temp}
-                  .value="${"color_temp"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Color Temp in Kelvin">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.color_temp_in_kelvin}
-                  .value="${"color_temp_in_kelvin"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Show White Channel">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.white_value}
-                  .value="${"white_value"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Show Warm White">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.warm_white_value}
-                  .value="${"warm_white_value"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Show Speed">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.speed}
-                  .value="${"speed"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Show Intensity">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.intensity}
-                  .value="${"intensity"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Show Color Picker">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.color_picker}
-                  .value="${"color_picker"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Show Effects List">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.effects_list}
-                  .value="${"effects_list"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Full Width Sliders">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.full_width_sliders}
-                  .value="${"full_width_sliders"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Show Slider Percent">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.show_slider_percent}
-                  .value="${"show_slider_percent"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Show Brightness %">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.show_brightness_percent}
-                  .value="${"show_brightness_percent"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Show Color Temp %">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.show_color_temp_percent}
-                  .value="${"show_color_temp_percent"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Hide Header">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.hide_header}
-                  .value="${"hide_header"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Show Header Icon">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.show_header_icon}
-                  .value="${"show_header_icon"}"
-                ></ha-checkbox>
-              </ha-formfield>
-              <ha-formfield label="Child Card">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.child_card}
-                  .value="${"child_card"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-              <ha-formfield label="Force Features">
-                <ha-checkbox
-                  @change="${this.checkboxConfigChanged}"
-                  .checked=${this._config.force_features}
-                  .value="${"force_features"}"
-                ></ha-checkbox>
-              </ha-formfield>
-            </div>
-
-            <div class='checkbox-options'>
-            <ha-formfield label="Consolidate Entities">
-              <ha-checkbox
-                @change="${this.checkboxConfigChanged}"
-                .checked=${this._config.consolidate_entities}
-                .value="${"consolidate_entities"}"
-              ></ha-checkbox>
-            </ha-formfield>
-          </div>
-          </div>
-      </div>
-    `}entityChanged(t){if(!this._config||!this.hass||!this._firstRendered)return;const e=t.detail.value;e!==this._config.entity&&(this._config={...this._config,entity:e},Ht(this,"config-changed",{config:this._config}))}configChanged(t){if(!this._config||!this.hass||!this._firstRendered)return;const{target:{configValue:e,value:i},detail:{value:n}}=t;this._config=null!=n?{...this._config,[e]:n}:{...this._config,[e]:i},Ht(this,"config-changed",{config:this._config})}checkboxConfigChanged(t){if(!this._config||!this.hass||!this._firstRendered)return;const{target:{value:e,checked:i}}=t;this._config={...this._config,[e]:i},Ht(this,"config-changed",{config:this._config})}}const Mt="light-entity-card-editor";customElements.define(Mt,Vt),console.info("light-entity-card v6.3.1");class Wt extends(Tt(At)){static get elementDefinitions(){return Nt([Rt("ha-card"),Rt("more-info-light"),Rt("ha-switch"),Rt("ha-icon"),Rt("state-badge"),Rt("ha-slider"),Rt("ha-hs-color-picker"),Rt("ha-select"),Rt("mwc-list-item")],Wt)}static get properties(){return{hass:{},config:{},_colorPickerValues:{state:!0}}}async firstUpdated(){if(this._firstUpdate=!0,!1!==this.config.color_picker&&this.config.entity.startsWith("light.")&&!customElements.get("ha-hs-color-picker")){const t=document.querySelector("home-assistant");if(t){const e=document.createElement("style");e.textContent="ha-more-info-dialog { display: none !important; }",t.shadowRoot.appendChild(e);const i=new CustomEvent("hass-more-info",{detail:{entityId:this.config.entity},bubbles:!0,composed:!0});t.dispatchEvent(i);try{await Promise.race([customElements.whenDefined("ha-hs-color-picker"),new Promise((t,e)=>setTimeout(()=>e(new Error("timeout")),5e3))])}catch(t){}finally{const i=new CustomEvent("hass-more-info",{detail:{entityId:""},bubbles:!0,composed:!0});t.dispatchEvent(i),e.remove()}}this.requestUpdate()}}setConfig(t){if(!t.entity)throw Error("entity required.");this.config={...Ut,...t}}static async getConfigElement(){return document.createElement(Mt)}static get featureNames(){return{brightness:1,colorTemp:2,effectList:4,color:16,whiteValue:128}}static get cmdToggle(){return{on:"turn_on",off:"turn_off"}}static get entityLength(){return{light:10,switch:1}}getCardSize(){if(!this.config||!this.__hass||!this.__hass.states[this.config.entity])return 1;let t=0;const e=this.__hass.states[this.config.entity];return Array.isArray(e.attributes.entity_id)?e.attributes.entity_id.forEach(e=>t+=this.getEntityLength(e)):t+=this.getEntityLength(e.attributes.entity_id),this.config.group&&(t*=.8),parseInt(t,10)}getEntityLength(t){return/^light\./.test(t)?Wt.entityLength.light:/^switch\./.test(t)?Wt.entityLength.switch:0}get styles(){return jt}isEntityOn(t){return"on"===t.state}render(){const t=this.hass.states[this.config.entity];if(!t)return X`
-        <style>
-          ${this.styles}
-        </style>
-        <ha-card> ${`Invalid entity: ${this.config.entity}`} </ha-card>
-      `;this._stateObjects=this.getEntitiesToShow(t),this.config.consolidate_entities?this._shownStateObjects=[t]:this._shownStateObjects=[...this._stateObjects];const e=this._shownStateObjects.reduce((t,e)=>X`${t}${this.createEntityTemplate(e)}`,""),i=`light-entity-card ${this.config.shorten_cards?" group":""} ${this.config.child_card?" light-entity-child-card":""}`;return X`
-      <style>
-        ${this.styles}
-      </style>
-      <ha-card class="${i}">
-        ${e}
-      </ha-card>
-    `}getEntitiesToShow(t){return t.attributes.entity_id&&Array.isArray(t.attributes.entity_id)?t.attributes.entity_id.map(t=>this.hass.states[t]).filter(Boolean):[t]}createEntityTemplate(t){const e=this.config.full_width_sliders?"ha-slider-full-width":"";return X`
+`;console.info("light-entity-card v7.0.0");const ft={brightness:1,colorTemp:2,effectList:4,color:16,whiteValue:128},gt="turn_on",mt="turn_off",yt=32,$t=5,vt=40,wt=34,bt=24,St=310,At=80,Et=t=>t.strings.length>1||""!==t.strings[0].trim(),xt=["switch","light","group"],Ct={header:"Header",entity:"Entity",brightness_icon:"Brightness Icon",white_icon:"White Icon",warm_white_icon:"Warm White Icon",temperature_icon:"Temperature Icon",speed_icon:"Speed Icon",intensity_icon:"Intensity Icon",transition:"Transition (seconds)",shorten_cards:"Shorten Cards",persist_features:"Persist Features",brightness:"Show Brightness",color_temp:"Show Color Temp",color_temp_in_kelvin:"Color Temp in Kelvin",white_value:"Show White Channel",warm_white_value:"Show Warm White",speed:"Show Speed",intensity:"Show Intensity",color_picker:"Show Color Picker",effects_list:"Show Effects List",full_width_sliders:"Full Width Sliders",show_slider_percent:"Show Slider Percent",show_brightness_percent:"Show Brightness %",show_color_temp_percent:"Show Color Temp %",hide_header:"Hide Header",show_header_icon:"Show Header Icon",child_card:"Child Card",force_features:"Force Features",consolidate_entities:"Consolidate Entities"},Pt={header:"Leave empty to use the name from Home Assistant.",effects_list:"A custom list of effects or an input_select entity can be set in YAML.",show_brightness_percent:"Overrides Show Slider Percent for the brightness slider.",show_color_temp_percent:"Overrides Show Slider Percent for the color temperature slider."},kt=t=>({name:t,default:pt[t],selector:{text:{}}}),Ot=(t,e)=>({name:t,default:e,selector:{boolean:{}}}),Tt=t=>({type:"grid",name:"",schema:t});let Ut=null;const Nt=t=>t.target.value;class Mt extends ot{constructor(){super(...arguments),this._firstUpdate=!1,this._stateObjects=[],this._shownStateObjects=[]}static{this.styles=_t}static getConfigForm(){return{schema:[{name:"entity",required:!0,selector:{entity:{domain:xt}}},{name:"header",selector:{entity_name:{}},context:{entity:"entity"}},Tt([kt("brightness_icon"),kt("white_icon"),kt("warm_white_icon"),kt("temperature_icon"),kt("speed_icon"),kt("intensity_icon"),{name:"transition",default:pt.transition,selector:{number:{min:0,step:.1,mode:"box",unit_of_measurement:"s"}}}]),Tt([Ot("shorten_cards",pt.shorten_cards),Ot("persist_features",pt.persist_features),Ot("brightness",pt.brightness),Ot("color_temp",pt.color_temp),Ot("color_temp_in_kelvin",pt.color_temp_in_kelvin),Ot("white_value",pt.white_value),Ot("warm_white_value",pt.warm_white_value),Ot("speed",pt.speed),Ot("intensity",pt.intensity),Ot("color_picker",pt.color_picker),Ot("effects_list",!0),Ot("full_width_sliders",pt.full_width_sliders),Ot("show_slider_percent",pt.show_slider_percent),Ot("show_brightness_percent"),Ot("show_color_temp_percent"),Ot("hide_header",pt.hide_header),Ot("show_header_icon",pt.show_header_icon),Ot("child_card",pt.child_card),Ot("force_features",pt.force_features),Ot("consolidate_entities",pt.consolidate_entities)])],computeLabel:t=>Ct[t.name],computeHelper:t=>Pt[t.name]}}static getStubConfig(t){const e=Object.keys(t.states);return{entity:e.find(t=>t.startsWith("light."))??e.find(t=>t.startsWith("switch."))??""}}async firstUpdated(){if(this._firstUpdate=!0,!this._config)return;!1!==this._config.color_picker&&this._config.entity.startsWith("light.")&&!customElements.get("ha-hs-color-picker")&&(await(t=>{if(Ut)return Ut;const e=document.querySelector("home-assistant");if(!e||!e.shadowRoot)return Promise.resolve();const i=e.shadowRoot;return Ut=(async()=>{const s=`${location.pathname}${location.search}${location.hash}`,r=document.createElement("style");r.textContent="ha-more-info-dialog { display: none !important; }",i.appendChild(r);const n=new CustomEvent("hass-more-info",{detail:{entityId:t,ignore_popup_card:!0},bubbles:!0,composed:!0});e.dispatchEvent(n);try{await Promise.race([customElements.whenDefined("ha-hs-color-picker"),new Promise((t,e)=>setTimeout(()=>e(new Error("timeout")),5e3))])}catch{}finally{const t=new CustomEvent("hass-more-info",{detail:{entityId:""},bubbles:!0,composed:!0});e.dispatchEvent(t),r.remove(),new URLSearchParams(location.search).has("more-info-entity-id")&&!s.includes("more-info-entity-id=")&&history.replaceState(history.state,"",s)}})(),Ut})(this._config.entity),this.requestUpdate())}setConfig(t){if(!t.entity)throw Error("entity required.");this._config={...pt,...t}}getCardSize(){if(!this._config||!this.hass||!this.hass.states[this._config.entity])return 1;const t=this._config,e=this.hass.states[t.entity],i=Boolean(t.shorten_cards||t.group),s=t.consolidate_entities?[e]:this.getEntitiesToShow(e);let r=t.child_card?0:i?$t:yt;for(const t of s){Et(this.createHeader(t))&&(r+=vt);r+=[this.createBrightnessSlider(t),this.createSpeedSlider(t),this.createIntensitySlider(t),this.createColorTemperature(t),this.createWhiteValue(t),this.createWarmWhiteValue(t)].filter(Et).length*(i?bt:wt),Et(this.createColorPicker(t))&&(r+=St),Et(this.createEffectList(t))&&(r+=At)}return Math.max(1,Math.ceil(r/50))}getGridOptions(){return{columns:12,min_columns:6,rows:"auto"}}isEntityOn(t){return"on"===t.state}render(){if(!this._config||!this.hass)return F;const t=this.hass.states[this._config.entity];if(!t)return B` <ha-card> ${`Invalid entity: ${this._config.entity}`} </ha-card> `;this._stateObjects=this.getEntitiesToShow(t),this._config.consolidate_entities?this._shownStateObjects=[t]:this._shownStateObjects=[...this._stateObjects];const e=this._shownStateObjects.map(t=>this.createEntityTemplate(t)),i=`light-entity-card ${this._config.shorten_cards?" group":""} ${this._config.child_card?" light-entity-child-card":""}`;return B` <ha-card class="${i}"> ${e} </ha-card> `}getEntitiesToShow(t){return t.attributes.entity_id&&Array.isArray(t.attributes.entity_id)?t.attributes.entity_id.map(t=>this.hass.states[t]).filter(Boolean):[t]}createEntityTemplate(t){const e=this._config.full_width_sliders?"ha-slider-full-width":"";return B`
       ${this.createHeader(t)}
       <div class="light-entity-card-sliders ${e}">
         ${this.createBrightnessSlider(t)} ${this.createSpeedSlider(t)}
         ${this.createIntensitySlider(t)} ${this.createColorTemperature(t)}
-        ${this.createWhiteValue(t)}
-        ${this.createWarmWhiteValue(t)}
+        ${this.createWhiteValue(t)} ${this.createWarmWhiteValue(t)}
       </div>
       ${this.createColorPicker(t)} ${this.createEffectList(t)}
-    `}createHeader(t){if(this.config.hide_header)return X``;const e=this.config.header||t.attributes.friendly_name||t.entity_id;return X`
+    `}createHeader(t){if(this._config.hide_header)return B``;const e=ut(this.hass,t,this._config.header)||t.entity_id;return B`
       <div class="light-entity-card__header">
         ${this.showHeaderIcon(t)}
         <div class="light-entity-card__title">${e}</div>
         <div class="light-entity-card-toggle">
-          <ha-switch .checked=${this.isEntityOn(t)} @change=${e=>this.setToggle(e,t)}></ha-switch>
+          <ha-switch
+            .checked=${this.isEntityOn(t)}
+            @change=${()=>this.setToggle(t)}
+          ></ha-switch>
         </div>
       </div>
-    `}showHeaderIcon(t){return this.config.show_header_icon?X`
+    `}showHeaderIcon(t){return this._config.show_header_icon?B`
       <div class="icon-container">
         <state-badge .stateObj=${t}></state-badge>
       </div>
-    `:X``}createBrightnessSlider(t){return!1===this.config.brightness||this.dontShowFeature("brightness",t)?X``:X`
+    `:B``}createBrightnessSlider(t){return!1===this._config.brightness||this.dontShowFeature("brightness",t)?B``:B`
       <div class="control light-entity-card-center">
         <div class="icon-container" title="Brightness">
-          <ha-icon icon="hass:${this.config.brightness_icon}"></ha-icon>
+          <ha-icon icon="hass:${this._config.brightness_icon}"></ha-icon>
         </div>
         <ha-slider
-          .value="${t.attributes.brightness||0}"
-          @change="${e=>this._setValue(e,t,"brightness")}"
+          .value=${t.attributes.brightness||0}
+          @change=${e=>this._setValue(e,t,"brightness")}
           min="1"
           max="255"
         ></ha-slider>
         ${this.showPercent(t.attributes.brightness,0,254,"brightness")}
       </div>
-    `}createSpeedSlider(t){return!1===this.config.speed||this.dontShowFeature("speed",t)?X``:X`
+    `}createSpeedSlider(t){return!1===this._config.speed||this.dontShowFeature("speed",t)?B``:B`
       <div class="control light-entity-card-center">
         <div class="icon-container" title="Speed">
-          <ha-icon icon="hass:${this.config.speed_icon}"></ha-icon>
+          <ha-icon icon="hass:${this._config.speed_icon}"></ha-icon>
         </div>
         <ha-slider
-          .value="${t.attributes.speed||0}"
-          @change="${e=>this._setValue(e,t,"speed")}"
+          .value=${t.attributes.speed||0}
+          @change=${e=>this._setValue(e,t,"speed")}
           min="1"
           max="255"
         ></ha-slider>
         ${this.showPercent(t.attributes.speed,0,254)}
       </div>
-    `}createIntensitySlider(t){return!1===this.config.intensity||this.dontShowFeature("intensity",t)?X``:X`
+    `}createIntensitySlider(t){return!1===this._config.intensity||this.dontShowFeature("intensity",t)?B``:B`
       <div class="control light-entity-card-center">
         <div class="icon-container" title="Intensity">
-          <ha-icon icon="hass:${this.config.intensity_icon}"></ha-icon>
+          <ha-icon icon="hass:${this._config.intensity_icon}"></ha-icon>
         </div>
         <ha-slider
-          .value="${t.attributes.intensity||0}"
-          @change="${e=>this._setValue(e,t,"intensity")}"
+          .value=${t.attributes.intensity||0}
+          @change=${e=>this._setValue(e,t,"intensity")}
           min="1"
           max="255"
         ></ha-slider>
         ${this.showPercent(t.attributes.intensity,0,254)}
       </div>
-    `}showPercent(t,e,i,n){if("brightness"===n&&void 0!==this.config.show_brightness_percent){if(!this.config.show_brightness_percent)return X``}else if("color_temp"===n&&void 0!==this.config.show_color_temp_percent){if(!this.config.show_color_temp_percent)return X``}else if("color_temp"===n&&this.config.color_temp_in_kelvin);else if(!this.config.show_slider_percent)return X``;if("color_temp"===n&&this.config.color_temp_in_kelvin)return X` <div class="percent-slider">${t}K</div> `;let r=parseInt(100*(t-e)/(i-e),10);return isNaN(r)&&(r=0),X` <div class="percent-slider">${r}%</div> `}createColorTemperature(t){if(!1===this.config.color_temp)return X``;if(this.dontShowFeature("colorTemp",t))return X``;const e=void 0!==t.attributes.min_color_temp_kelvin;let i,n,r,o,s,a;if(this.config.color_temp_in_kelvin){let o,s,a;if(e?(a=t.attributes.color_temp_kelvin,o=t.attributes.min_color_temp_kelvin,s=t.attributes.max_color_temp_kelvin):(a=t.attributes.color_temp?Math.round(1e6/t.attributes.color_temp):null,o=t.attributes.max_mireds?Math.round(1e6/t.attributes.max_mireds):null,s=t.attributes.min_mireds?Math.round(1e6/t.attributes.min_mireds):null),!o||!s)return X``;const c=Math.round((o+s)/2);i="number"==typeof a&&Number.isFinite(a)&&a>0?a:null,n=o,r=s;const h=i||c,l=this.showPercent(h,n,r,"color_temp");return X`
+    `}showPercent(t,e,i,s){const r=this._config;if("brightness"===s&&void 0!==r.show_brightness_percent){if(!r.show_brightness_percent)return B``}else if("color_temp"===s&&void 0!==r.show_color_temp_percent){if(!r.show_color_temp_percent)return B``}else if("color_temp"===s&&r.color_temp_in_kelvin);else if(!r.show_slider_percent)return B``;if("color_temp"===s&&r.color_temp_in_kelvin)return B` <div class="percent-slider">${t}K</div> `;let n=parseInt(String(100*(Number(t)-e)/(i-e)),10);return isNaN(n)&&(n=0),B` <div class="percent-slider">${n}%</div> `}createColorTemperature(t){if(!1===this._config.color_temp)return B``;if(this.dontShowFeature("colorTemp",t))return B``;const e=t.attributes,i=void 0!==e.min_color_temp_kelvin;if(this._config.color_temp_in_kelvin){let s,r,n;if(i?(n=e.color_temp_kelvin,s=e.min_color_temp_kelvin,r=e.max_color_temp_kelvin):(n=e.color_temp?Math.round(1e6/e.color_temp):null,s=e.max_mireds?Math.round(1e6/e.max_mireds):null,r=e.min_mireds?Math.round(1e6/e.min_mireds):null),!s||!r)return B``;const o=Math.round((s+r)/2),a=s,c=r,h=("number"==typeof n&&Number.isFinite(n)&&n>0?n:null)||o,l=this.showPercent(h,a,c,"color_temp");return B`
         <div class="control light-entity-card-center">
           <div class="icon-container" title="Color Temperature">
-            <ha-icon icon="hass:${this.config.temperature_icon}"></ha-icon>
+            <ha-icon icon="hass:${this._config.temperature_icon}"></ha-icon>
           </div>
           <ha-slider
             class="light-entity-card-color_temp light-entity-card-color_temp--kelvin"
-            min="${n}"
-            max="${r}"
+            min="${a}"
+            max="${c}"
             .value=${h}
-            @change="${i=>this._setColorTemp(i,t,e,!0)}"
+            @change=${e=>this._setColorTemp(e,t,i,!0)}
           >
           </ha-slider>
           ${l}
         </div>
-      `}if(e){const e=t.attributes.color_temp_kelvin,i=t.attributes.min_color_temp_kelvin,n=t.attributes.max_color_temp_kelvin;if(!i||!n)return X``;a="number"==typeof e&&Number.isFinite(e)&&e>0?Math.round(1e6/e):null,o=Math.round(1e6/n),s=Math.round(1e6/i)}else if(a=t.attributes.color_temp,o=t.attributes.min_mireds,s=t.attributes.max_mireds,!o||!s)return X``;const c=s&&o?s-o:0,h=c>0&&null!=a?Math.round((a-o)/c*100):50,l=this.showPercent(h,0,100,"color_temp");return X`
+      `}let s,r,n;if(i){const t=e.color_temp_kelvin,i=e.min_color_temp_kelvin,o=e.max_color_temp_kelvin;if(!i||!o)return B``;n="number"==typeof t&&Number.isFinite(t)&&t>0?Math.round(1e6/t):null,s=Math.round(1e6/o),r=Math.round(1e6/i)}else if(n=e.color_temp,s=e.min_mireds,r=e.max_mireds,!s||!r)return B``;const o=r&&s?r-s:0,a=o>0&&null!=n?Math.round((n-s)/o*100):50,c=this.showPercent(a,0,100,"color_temp");return B`
       <div class="control light-entity-card-center">
         <div class="icon-container" title="Color Temperature">
-          <ha-icon icon="hass:${this.config.temperature_icon}"></ha-icon>
+          <ha-icon icon="hass:${this._config.temperature_icon}"></ha-icon>
         </div>
         <ha-slider
           class="light-entity-card-color_temp"
           min="0"
           max="100"
-          .value=${h}
-          @change="${i=>this._setColorTemp(i,t,e,!1,o,s)}"
+          .value=${a}
+          @change=${e=>this._setColorTemp(e,t,i,!1,s,r)}
         >
         </ha-slider>
-        ${l}
+        ${c}
       </div>
-    `}getWhiteValue(t,e=3){const i=t.attributes.rgbw_color,n=t.attributes.rgbww_color;return i&&3===e?i[3]||0:n&&e<n.length?n[e]||0:3===e&&void 0!==t.attributes.white_value?t.attributes.white_value??0:0}createWhiteValue(t){if(!1===this.config.white_value)return X``;if(this.dontShowFeature("whiteValue",t))return X``;const e=this.getWhiteValue(t,3);return X`
+    `}getWhiteValue(t,e=3){const i=t.attributes.rgbw_color,s=t.attributes.rgbww_color;return i&&3===e?i[3]||0:s&&e<s.length?s[e]||0:3===e&&void 0!==t.attributes.white_value?t.attributes.white_value??0:0}createWhiteValue(t){if(!1===this._config.white_value)return B``;if(this.dontShowFeature("whiteValue",t))return B``;const e=this.getWhiteValue(t,3);return B`
       <div class="control light-entity-card-center">
         <div class="icon-container" title="White">
-          <ha-icon icon="hass:${this.config.white_icon}"></ha-icon>
+          <ha-icon icon="hass:${this._config.white_icon}"></ha-icon>
         </div>
         <ha-slider
           max="255"
-          .value="${e}"
-          @change="${e=>this._setWhiteValue(e,t,3)}"
+          .value=${e}
+          @change=${e=>this._setWhiteValue(e,t,3)}
         >
         </ha-slider>
         ${this.showPercent(e,0,254)}
       </div>
-    `}createWarmWhiteValue(t){if(!1===this.config.warm_white_value)return X``;if(this.dontShowFeature("warmWhiteValue",t))return X``;const e=this.getWhiteValue(t,4);return X`
+    `}createWarmWhiteValue(t){if(!1===this._config.warm_white_value)return B``;if(this.dontShowFeature("warmWhiteValue",t))return B``;const e=this.getWhiteValue(t,4);return B`
       <div class="control light-entity-card-center">
         <div class="icon-container" title="Warm White">
-          <ha-icon icon="hass:${this.config.warm_white_icon}"></ha-icon>
+          <ha-icon icon="hass:${this._config.warm_white_icon}"></ha-icon>
         </div>
         <ha-slider
           max="255"
-          .value="${e}"
-          @change="${e=>this._setWhiteValue(e,t,4)}"
+          .value=${e}
+          @change=${e=>this._setWhiteValue(e,t,4)}
         >
         </ha-slider>
         ${this.showPercent(e,0,254)}
       </div>
-    `}_setWhiteValue(t,e,i){const n=parseInt(t.target.value,10);if(isNaN(n))return;const r=e.attributes.supported_color_modes||[],o=e.attributes.rgbw_color,s=e.attributes.rgbww_color;if(r.includes("rgbw")&&3===i){const t=o?o.slice(0,3):e.attributes.rgb_color||[255,255,255];this.callEntityService({rgbw_color:[t[0],t[1],t[2],n]},e)}else if(r.includes("rgbww")){let t;if(s)t=s;else if(o)t=[o[0],o[1],o[2],o[3],0];else{const i=e.attributes.rgb_color||[255,255,255];t=[i[0],i[1],i[2],0,0]}const r=[...t];r[i]=n,this.callEntityService({rgbww_color:r},e)}else this.callEntityService({white_value:n},e)}createEffectList(t){if(!1===this.config.effects_list)return X``;if(!this.config.persist_features&&!this.isEntityOn(t))return X``;let e=t.attributes.effect_list||[];if(this.config.effects_list&&Array.isArray(this.config.effects_list))e=this.config.effects_list;else if(this.config.effects_list&&this.hass.states[this.config.effects_list]){const t=this.hass.states[this.config.effects_list];e=t.attributes&&t.attributes.options||[]}else if(this.dontShowFeature("effectList",t))return X``;const i=e.map(e=>this.createListItem(t,e)),n=this.hass.localize("ui.card.light.effect")||"Effect";return X`
+    `}_setWhiteValue(t,e,i){const s=parseInt(String(Nt(t)),10);if(isNaN(s))return;const r=e.attributes.supported_color_modes||[],n=e.attributes.rgbw_color,o=e.attributes.rgbww_color;if(r.includes("rgbw")&&3===i){const t=n?n.slice(0,3):e.attributes.rgb_color||[255,255,255];this.callEntityService({rgbw_color:[t[0],t[1],t[2],s]},e)}else if(r.includes("rgbww")){let t;if(o)t=o;else if(n)t=[n[0],n[1],n[2],n[3],0];else{const i=e.attributes.rgb_color||[255,255,255];t=[i[0],i[1],i[2],0,0]}const r=[...t];r[i]=s,this.callEntityService({rgbww_color:r},e)}else this.callEntityService({white_value:s},e)}createEffectList(t){const e=this._config;if(!1===e.effects_list)return B``;if(!e.persist_features&&!this.isEntityOn(t))return B``;let i=t.attributes.effect_list||[];if(e.effects_list&&Array.isArray(e.effects_list))i=e.effects_list;else if(e.effects_list&&"string"==typeof e.effects_list&&this.hass.states[e.effects_list]){const t=this.hass.states[e.effects_list];i=t.attributes&&t.attributes.options||[]}else if(this.dontShowFeature("effectList",t))return B``;const s=t.attributes.effect,r=this.hass.localize("ui.card.light.effect")||"Effect";return B`
       <div class="control light-entity-card-center light-entity-card-effectlist">
-        <ha-select 
-          @closed="${t=>t.stopPropagation()}" 
-          @selected=${e=>this.setEffect(e,t)} 
-          label="${n}" 
-        >
-          ${i}
-        </ha-select>
+        <label>
+          ${r}
+          <select @change=${e=>this.setEffect(e,t)}>
+            <option value="" disabled hidden .selected=${!i.includes(s)}></option>
+            ${i.map(t=>this.createListItem(t,s))}
+          </select>
+        </label>
       </div>
-    `}createListItem(t,e){return X`<mwc-list-item value="${e}" ?selected=${e===t.attributes.effect}
-      >${e}</mwc-list-item
-    >`}createColorPicker(t){if(!1===this.config.color_picker)return X``;if(this.dontShowFeature("color",t))return X``;const e=t.attributes.hs_color||[0,0],i=this._colorPickerValues&&this._colorPickerValues[t.entity_id]||[e[0],e[1]/100];return X`
+    `}createListItem(t,e){return B`<option .value=${t} .selected=${t===e}>${t}</option>`}createColorPicker(t){if(!1===this._config.color_picker)return B``;if(this.dontShowFeature("color",t))return B``;const e=t.attributes.hs_color||[0,0],i=this._colorPickerValues&&this._colorPickerValues[t.entity_id]||[e[0],e[1]/100];return B`
       <div class="light-entity-card__color-picker">
         <ha-hs-color-picker
           .value=${i}
@@ -525,4 +263,4 @@
           @value-changed=${e=>this._onColorPickerChanged(e.detail.value,t)}
         ></ha-hs-color-picker>
       </div>
-    `}dontShowFeature(t,e){if(this.config.force_features)return!1;if("speed"===t&&"speed"in e.attributes)return!1;if("intensity"===t&&"intensity"in e.attributes)return!1;let i=Wt.featureNames[t]&e.attributes.supported_features;const n=e.attributes.supported_color_modes||[];if(!i)switch(t){case"brightness":if(i=Object.prototype.hasOwnProperty.call(e.attributes,"brightness"),!i){const t=["hs","rgb","rgbw","rgbww","white","brightness","color_temp","xy"];i=[...new Set(n.filter(e=>t.includes(e)))].length>0}break;case"colorTemp":if(n){const t=["color_temp"];i=[...new Set(n.filter(e=>t.includes(e)))].length>0}break;case"effectList":i=e.attributes.effect_list&&e.attributes.effect_list.length;break;case"color":{const t=["hs","rgb","rgbw","rgbww","xy"];i=[...new Set(n.filter(e=>t.includes(e)))].length>0;break}case"whiteValue":if(i=Object.prototype.hasOwnProperty.call(e.attributes,"white_value"),!i){const t=["rgbw","rgbww"];i=n.some(e=>t.includes(e))}break;case"warmWhiteValue":{const t=["rgbww"];i=n.some(e=>t.includes(e));break}default:i=!1}return!i||!this.config.persist_features&&!this.isEntityOn(e)}_onColorPickerChanged(t,e){if(this._colorPickerValues){const{[e.entity_id]:t,...i}=this._colorPickerValues;this._colorPickerValues=i}this.setColorPicker(t,e)}setColorPicker(t,e){t&&this.callEntityService({hs_color:[t[0],100*t[1]]},e)}_setValue(t,e,i){const n=parseInt(t.target.value,10);isNaN(n)||parseInt(e.attributes[i],10)===n||this.callEntityService({[i]:n},e)}_setColorTemp(t,e,i,n,r,o){const s=parseInt(t.target.value,10);if(!isNaN(s))if(n)if(i){if(s===parseInt(e.attributes.color_temp_kelvin,10))return;this.callEntityService({color_temp_kelvin:s},e)}else{const t=Math.round(1e6/s);if(t===parseInt(e.attributes.color_temp,10))return;this.callEntityService({color_temp:t},e)}else{if(!Number.isFinite(r)||!Number.isFinite(o)||o<=r)return;const t=Math.round(r+s/100*(o-r));if(i){const i=Math.round(1e6/t);if(i===parseInt(e.attributes.color_temp_kelvin,10))return;this.callEntityService({color_temp_kelvin:i},e)}else{if(t===parseInt(e.attributes.color_temp,10))return;this.callEntityService({color_temp:t},e)}}}setToggle(t,e){const i=this.isEntityOn(e)?Wt.cmdToggle.off:Wt.cmdToggle.on;this.callEntityService({},e,i)}setEffect(t,e){t.target.value&&this.callEntityService({effect:t.target.value},e)}callEntityService(t,e,i){if(!this._firstUpdate)return;let n=e.entity_id.split(".")[0];"group"===n&&(n="homeassistant");const r=parseFloat(this.config.transition)||0;r>0&&"light"===n&&(t={...t,transition:r}),this.hass.callService(n,i||Wt.cmdToggle.on,{entity_id:e.entity_id,...t})}}customElements.define("light-entity-card",Wt),window.customCards=window.customCards||[],window.customCards.push({type:"light-entity-card",name:"Light Entity Card",description:"Control lights and switches"})})();
+    `}dontShowFeature(t,e){if(this._config.force_features)return!1;if("speed"===t&&"speed"in e.attributes)return!1;if("intensity"===t&&"intensity"in e.attributes)return!1;let i=Boolean((ft[t]??0)&(e.attributes.supported_features??0));const s=e.attributes.supported_color_modes||[];if(!i)switch(t){case"brightness":if(i=Object.prototype.hasOwnProperty.call(e.attributes,"brightness"),!i){const t=["hs","rgb","rgbw","rgbww","white","brightness","color_temp","xy"];i=[...new Set(s.filter(e=>t.includes(e)))].length>0}break;case"colorTemp":if(s){const t=["color_temp"];i=[...new Set(s.filter(e=>t.includes(e)))].length>0}break;case"effectList":i=Boolean(e.attributes.effect_list&&e.attributes.effect_list.length);break;case"color":{const t=["hs","rgb","rgbw","rgbww","xy"];i=[...new Set(s.filter(e=>t.includes(e)))].length>0;break}case"whiteValue":if(i=Object.prototype.hasOwnProperty.call(e.attributes,"white_value"),!i){const t=["rgbw","rgbww"];i=s.some(e=>t.includes(e))}break;case"warmWhiteValue":{const t=["rgbww"];i=s.some(e=>t.includes(e));break}default:i=!1}return!i||!this._config.persist_features&&!this.isEntityOn(e)}_onColorPickerChanged(t,e){if(this._colorPickerValues){const t={...this._colorPickerValues};delete t[e.entity_id],this._colorPickerValues=t}this.setColorPicker(t,e)}setColorPicker(t,e){t&&this.callEntityService({hs_color:[t[0],100*t[1]]},e)}_setValue(t,e,i){const s=parseInt(String(Nt(t)),10);isNaN(s)||parseInt(e.attributes[i],10)===s||this.callEntityService({[i]:s},e)}_setColorTemp(t,e,i,s,r,n){const o=parseInt(String(Nt(t)),10);if(!isNaN(o))if(s)if(i){if(o===parseInt(e.attributes.color_temp_kelvin,10))return;this.callEntityService({color_temp_kelvin:o},e)}else{const t=Math.round(1e6/o);if(t===parseInt(e.attributes.color_temp,10))return;this.callEntityService({color_temp:t},e)}else{if(void 0===r||void 0===n||!Number.isFinite(r)||!Number.isFinite(n)||n<=r)return;const t=Math.round(r+o/100*(n-r));if(i){const i=Math.round(1e6/t);if(i===parseInt(e.attributes.color_temp_kelvin,10))return;this.callEntityService({color_temp_kelvin:i},e)}else{if(t===parseInt(e.attributes.color_temp,10))return;this.callEntityService({color_temp:t},e)}}}setToggle(t){const e=this.isEntityOn(t)?mt:gt;this.callEntityService({},t,e)}setEffect(t,e){const i=Nt(t);i&&this.callEntityService({effect:i},e)}callEntityService(t,e,i){if(!this._firstUpdate)return;let s=e.entity_id.split(".")[0];"group"===s&&(s="homeassistant");const r=parseFloat(String(this._config.transition))||0;r>0&&"light"===s&&(t={...t,transition:r}),this.hass.callService(s,i||gt,{entity_id:e.entity_id,...t})}}t([lt({attribute:!1})],Mt.prototype,"hass",void 0),t([dt()],Mt.prototype,"_config",void 0),t([dt()],Mt.prototype,"_colorPickerValues",void 0),customElements.get("light-entity-card")||customElements.define("light-entity-card",Mt),window.customCards=window.customCards??[],window.customCards.some(t=>"light-entity-card"===t.type)||window.customCards.push({type:"light-entity-card",name:"Light Entity Card",description:"Control lights and switches",preview:!0,documentationURL:"https://github.com/ljmerza/light-entity-card"});export{Mt as LightEntityCard};

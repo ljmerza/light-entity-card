@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Fails if the tag doesn't match package.json's version. No npm cache on release builds.
+      - uses: ljmerza/misc-actions/actions/npm-build@v2
+        with:
+          node-version: "24"
+          expected-version: ${{ github.ref_name }}
+          cache: "false"
+          pack: "false"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/light-entity-card.js
+          if-no-files-found: error
+
+      - uses: ljmerza/misc-actions/actions/github-release@v2
+        with:
+          tag: ${{ github.ref_name }}
+          artifact-name: dist
+          github-token: ${{ secrets.GITHUB_TOKEN }}
