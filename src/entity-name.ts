@@ -1,9 +1,12 @@
+import type { HassEntity } from 'home-assistant-js-websocket';
+import type { HomeAssistant } from './types';
+
 // hass.formatEntityName only accepts a card's `name` option (a user string, a
 // structured name, or undefined) from HA 2026.4. Earlier versions expose the
 // same helper with an incompatible signature, so a version check is needed -
 // and a hass can report a recent version without carrying the helper at all
 // (a test harness, or one that has not finished initialising), so both are.
-const supportsEntityNames = (hass) => {
+const supportsEntityNames = (hass: HomeAssistant | undefined): boolean => {
   if (!hass || typeof hass.formatEntityName !== 'function') return false;
   const version = (hass.config && hass.config.version) || '';
   const [major, minor] = version.split('.', 2);
@@ -13,7 +16,11 @@ const supportsEntityNames = (hass) => {
 // Resolves a `name` option against the entity's registry context (entity,
 // device, area, floor). Falls back to the friendly name on older HA versions,
 // where a structured name cannot be resolved.
-export const computeEntityName = (hass, stateObj, name) => {
+export const computeEntityName = (
+  hass: HomeAssistant | undefined,
+  stateObj: HassEntity | undefined,
+  name: unknown,
+): string | undefined => {
   // A configured empty name has always meant "use Home Assistant's name", but
   // formatEntityName returns any string verbatim - including the empty one, which
   // would blank the label. Normalise it to undefined so the formatter composes.
@@ -21,17 +28,8 @@ export const computeEntityName = (hass, stateObj, name) => {
 
   if (typeof name === 'string' && name) return name;
   if (!stateObj) return undefined;
-  if (supportsEntityNames(hass)) return hass.formatEntityName(stateObj, name);
+  if (hass?.formatEntityName && supportsEntityNames(hass)) {
+    return hass.formatEntityName(stateObj, name);
+  }
   return stateObj.attributes && stateObj.attributes.friendly_name;
-};
-
-// formatEntityName resolves against the entity/device/area/floor registries, and
-// HA swaps the real formatter in asynchronously once translations load. Neither
-// shows up as an entity state change, so without this a rename (or that swap)
-// leaves the rendered name stale until an unrelated update forces a render.
-const NAME_SOURCES = ['formatEntityName', 'entities', 'devices', 'areas', 'floors'];
-
-export const entityNamesChanged = (oldHass, newHass) => {
-  if (!oldHass || !newHass) return false;
-  return NAME_SOURCES.some((key) => oldHass[key] !== newHass[key]);
 };

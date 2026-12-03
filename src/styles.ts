@@ -1,6 +1,6 @@
 import { css } from 'lit';
 
-const style = css`
+export const styles = css`
   .light-entity-card {
     padding: 16px;
   }
@@ -63,7 +63,7 @@ const style = css`
     max-width: 300px;
     width: 100%;
   }
-  
+
   .light-entity-card-color_temp {
     background-image: var(--ha-slider-background, linear-gradient(to right, #a6d1ff, #ffb74d));
     border-radius: 4px;
@@ -80,6 +80,33 @@ const style = css`
 
   .group .light-entity-card-effectlist {
     padding-bottom: 20px;
+  }
+
+  .light-entity-card-effectlist label {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 4px;
+    color: var(--secondary-text-color);
+    font-size: 12px;
+  }
+
+  .light-entity-card-effectlist select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--primary-text-color);
+    background-color: var(--card-background-color);
+    border: 1px solid var(--divider-color);
+    border-radius: var(--ha-border-radius-sm, 4px);
+    cursor: pointer;
+  }
+
+  .light-entity-card-effectlist select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
   }
 
   .light-entity-card-center {
@@ -99,7 +126,4 @@ const style = css`
     align-items: center;
     margin-right: 8px;
   }
-
 `;
-
-export default style;
