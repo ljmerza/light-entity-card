@@ -34,10 +34,20 @@ const CMD_TOGGLE = {
   off: 'turn_off',
 };
 
-const ENTITY_LENGTH = {
-  light: 10,
-  switch: 1,
+/** Approximate rendered heights (px) used by getCardSize; they mirror styles.ts. */
+const SIZE_PX = {
+  padding: 32, // ha-card 16px top + bottom
+  compactPadding: 5, // .group: padding-top 0, padding-bottom 5px
+  header: 40, // header line-height
+  slider: 34, // 10px margin-top + slider row
+  compactSlider: 24, // .group removes the margin
+  colorPicker: 310, // max-width 300px wheel + 10px margin
+  effectList: 80, // 10px padding top/bottom + label + 40px select
 };
+
+/** Render helpers return an empty html`` when their row is hidden. */
+const rendered = (template: TemplateResult): boolean =>
+  template.strings.length > 1 || template.strings[0].trim() !== '';
 
 const ENTITY_DOMAINS = ['switch', 'light', 'group'];
 
@@ -251,49 +261,42 @@ export class LightEntityCard extends LitElement {
   }
 
   /**
-   * get the current size of the card
+   * Estimated height in 50px units (HA's card-size unit), built from the same render helpers the
+   * card uses, so it only counts rows that actually render: card padding, then per shown entity
+   * its header, each slider row, the color wheel and the effect list.
    */
   getCardSize(): number {
     if (!this._config || !this.hass || !this.hass.states[this._config.entity]) {
       return 1;
     }
 
-    let cardLength = 0;
-    const entities = this.hass.states[this._config.entity];
+    const config = this._config;
+    const entity = this.hass.states[config.entity];
+    // `group` is the legacy name of the compact option; both remove the slider row margins.
+    const compact = Boolean(config.shorten_cards || config.group);
+    const shown = config.consolidate_entities ? [entity] : this.getEntitiesToShow(entity);
 
-    // if given a group entity then sum length of each entity by type
-    // else just get the sible entity length
-    if (Array.isArray(entities.attributes.entity_id)) {
-      entities.attributes.entity_id.forEach(
-        (entityId: string) => (cardLength += this.getEntityLength(entityId)),
-      );
-    } else {
-      cardLength += this.getEntityLength(entities.attributes.entity_id);
+    let height = config.child_card ? 0 : compact ? SIZE_PX.compactPadding : SIZE_PX.padding;
+    for (const stateObj of shown) {
+      if (rendered(this.createHeader(stateObj))) height += SIZE_PX.header;
+      const sliders = [
+        this.createBrightnessSlider(stateObj),
+        this.createSpeedSlider(stateObj),
+        this.createIntensitySlider(stateObj),
+        this.createColorTemperature(stateObj),
+        this.createWhiteValue(stateObj),
+        this.createWarmWhiteValue(stateObj),
+      ].filter(rendered).length;
+      height += sliders * (compact ? SIZE_PX.compactSlider : SIZE_PX.slider);
+      if (rendered(this.createColorPicker(stateObj))) height += SIZE_PX.colorPicker;
+      if (rendered(this.createEffectList(stateObj))) height += SIZE_PX.effectList;
     }
 
-    // if we are compacting the card account for that
-    if (this._config.group) {
-      cardLength *= 0.8;
-    }
-
-    return parseInt(String(cardLength), 10);
+    return Math.max(1, Math.ceil(height / 50));
   }
 
   getGridOptions(): LovelaceGridOptions {
     return { columns: 12, min_columns: 6, rows: 'auto' };
-  }
-
-  /**
-   * determines the UI length of an entity
-   */
-  getEntityLength(entityId: unknown): number {
-    if (/^light\./.test(String(entityId))) {
-      return ENTITY_LENGTH.light;
-    } else if (/^switch\./.test(String(entityId))) {
-      return ENTITY_LENGTH.switch;
-    } else {
-      return 0;
-    }
   }
 
   /**
