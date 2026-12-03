@@ -4,7 +4,7 @@
 <img src="https://img.shields.io/github/stars/ljmerza/light-entity-card?style=for-the-badge&label=Stars&color=orange" alt="Stars">
 <a href="https://github.com/ljmerza/light-entity-card/releases"><img src="https://img.shields.io/github/downloads/ljmerza/light-entity-card/total?style=for-the-badge&label=Downloads&color=blue" alt="Downloads"></a>
 <a href="https://github.com/ljmerza/light-entity-card/releases/latest"><img src="https://img.shields.io/github/v/release/ljmerza/light-entity-card?style=for-the-badge&color=purple" alt="Version"></a>
-<a href="https://github.com/ljmerza/light-entity-card/actions/workflows/deploy.yaml"><img src="https://img.shields.io/github/actions/workflow/status/ljmerza/light-entity-card/deploy.yaml?style=for-the-badge&label=Build" alt="Build"></a>
+<a href="https://github.com/ljmerza/light-entity-card/actions/workflows/ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/ljmerza/light-entity-card/ci.yaml?style=for-the-badge&label=Build" alt="Build"></a>
 <a href="https://github.com/ljmerza/light-entity-card/blob/master/LICENSE"><img src="https://img.shields.io/github/license/ljmerza/light-entity-card?style=for-the-badge&label=License&color=green" alt="License"></a>
 <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5?style=for-the-badge" alt="HACS Default"></a>
 </p>
