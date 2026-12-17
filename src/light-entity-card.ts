@@ -171,7 +171,9 @@ export class LightEntityCard extends LitElement {
 
   private _shownStateObjects: HassEntity[] = [];
 
-  static styles = styles;
+  static get styles() {
+    return styles;
+  }
 
   static getConfigForm() {
     return {
